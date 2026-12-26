@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: todo-app-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: APP_TIMEZONE
+        value: Asia/Ho_Chi_Minh
